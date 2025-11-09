@@ -9,7 +9,6 @@ use std::sync::Arc;
 use anyhow::{Ok, Result};
 use bytes::Bytes;
 use parking_lot::{Mutex, MutexGuard, RwLock};
-use serde::de::value;
 
 use crate::block::Block;
 use crate::compact::{
@@ -18,7 +17,7 @@ use crate::compact::{
 };
 use crate::lsm_iterator::{FusedIterator, LsmIterator};
 use crate::manifest::Manifest;
-use crate::mem_table::{self, MemTable};
+use crate::mem_table::{MemTable};
 use crate::mvcc::LsmMvccInner;
 use crate::table::SsTable;
 

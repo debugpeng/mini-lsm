@@ -151,18 +151,29 @@ impl StorageIterator for MemTableIterator {
     type KeyType<'a> = KeySlice<'a>;
 
     fn value(&self) -> &[u8] {
-        unimplemented!()
+        &self.borrow_item().1
     }
 
     fn key(&self) -> KeySlice {
-        unimplemented!()
+        KeySlice::from_slice(&self.borrow_item().0[..])
     }
 
     fn is_valid(&self) -> bool {
-        unimplemented!()
+        !self.borrow_item().0.is_empty()
     }
 
     fn next(&mut self) -> Result<()> {
-        unimplemented!()
-    }
+        self.with_mut(|fields| {
+            match fields.iter.next() {
+                Some(entry) => {
+                    // Block 1: What to do when we get a valid item
+                    *fields.item = (entry.key().clone(), entry.value().clone());
+                },
+                None => {
+                    *fields.item = (Bytes::new(), Bytes::new());
+                },
+            }
+        });
+        Ok(()) // Our operation doesn't fail, so we return Ok.
+}
 }
